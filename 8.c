@@ -1,26 +1,32 @@
 #include<stdio.h>
+#include<string.h>
+
 int main()
 {
-    int i,j,sum,a[3][3];
-    for(i=0;i<3;i++)
+    char s[100];
+    int i=0,n,flag=1;
+
+    
+     printf("enter a line : ");
+    scanf(" %[^\n]",s);
+
+    n=strlen(s);
+
+    while(s[i]!='\0')
     {
-        for(j=0;j<3;j++)
+        if(s[i] != s[i-n-1])
         {
-            printf("a[%d][%d] = ",i,j);
-            scanf("%d",&a[i][j]);
+            flag=0;
+            break;
         }
+        i++;
     }
-    for(i=0;i<3;i++)
+    if(flag=1)
     {
-        sum=0;
-        for(j=0;j<3;j++)
-        {
-            
-            sum=sum+a[i][j];
-            
-        }
-         printf("sum of %d row is %d \n",i+1,sum);
+        printf("strng is palindrom");
     }
+    else{
+        printf("strng is not  palindrom");
+    }
+    
 }
-    
-    

@@ -1,34 +1,26 @@
 #include<stdio.h>
+#include<string.h>
+
 int main()
 {
-    int a1[10],a2[10],temp;
-     for(int i=0;i<10;i++)
-    {
-        printf("a%d is",i+1);
-        scanf("%d",&a1[i]);
-    }
-    for(int i=0;i<10;i++)
-    {
-        printf("b%d is",i+1);
-        scanf("%d",&a2[i]);
-    }
+    char s[100];
+    int i=0,flag=0;
+    printf("enter the string : ");
+    scanf("%[^\n]", s);
 
-    for(int i=0;i<10;i++)
+    while(s[i]!='\0')
     {
-        temp=a1[i];
-        a1[i]=a2[i];
-        a2[i]=temp;
+        if(s[i]=='a'||s[i]=='e'||s[i]=='i'||s[i]=='o'||s[i]=='u')
+        {
+           flag=1;
+        }
+        i++;
     }
-
-    printf("after swapping\n");
-     for(int i=0;i<10;i++)
-    {
-        printf("a%d is ",i+1);
-        printf("%d\n",a1[i]);
-    }
-    for(int i=0;i<10;i++)
-    {
-        printf("b%d is ",i+1);
-        printf("%d\n",a2[i]);
+     if(flag==1)
+     {
+            printf("vowel is  present in string");
+        }
+    else{
+        printf("vowel is not present");
     }
 }

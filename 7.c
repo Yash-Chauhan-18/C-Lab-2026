@@ -1,31 +1,29 @@
 #include<stdio.h>
+#include<string.h>
+
 int main()
 {
-    int i,j,a[3][3];
-    for(i=0;i<3;i++)
+    char s[100],temp;
+    int i,j,n;
+
+     printf("enter a line : ");
+    scanf(" %[^\n]",s);
+
+
+    n=strlen(s);
+
+    for(i=0;i<n-1;i++)
     {
-        for(j=0;j<3;j++)
+        for(j=0;j<n-i-1;j++)
         {
-            printf("a[%d][%d] = ",i,j);
-            scanf("%d",&a[i][j]);
-        }
-    }
-    int max=a[0][0];
-    int min=a[0][0];
-     for(i=0;i<3;i++)
-    {
-        for(j=0;j<3;j++)
-        {
-            if(a[i][j]>max)
+            if(s[j]>s[j+1])
             {
-                max=a[i][j];
-            }
-            if(a[i][j]<min)
-            {
-                min=a[i][j];
+              temp=s[j];
+              s[j]=s[j+1];
+              s[j+1]=temp;
             }
         }
     }
-    printf("max is %d \n",max);
-    printf("min is %d ",min);
+
+    printf("sorted array : %s",s);
 }

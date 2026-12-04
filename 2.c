@@ -1,21 +1,24 @@
 #include<stdio.h>
+#include<string.h>
+
 int main()
 {
-    int a1[10],a2[10],sum[10];
-    for(int i=0;i<10;i++)
+    char str[100]; char ch;
+
+    printf("enter string :");
+    scanf("%19s", str);
+
+    printf("enter char : ");
+    scanf("%c", &ch);
+
+    if(strchr(str,ch) != NULL)
     {
-        printf("a%d is",i+1);
-        scanf("%d",&a1[i]);
+        printf("character is present");
+
     }
-    for(int i=0;i<10;i++)
+    else
     {
-        printf("b%d is",i+1);
-        scanf("%d",&a2[i]);
+        printf("character is not present");
     }
-    for(int i=0;i<10;i++)
-    {
-        printf("sum%d is ",i+1);
-        sum[i]=a1[i]+a2[i];
-        printf("%d\n",sum[i]);
-    }
+    return 0;
 }

@@ -1,32 +1,35 @@
 #include<stdio.h>
+#include<ctype.h>
+
 int main()
 {
-    int a[10],i,j,n,temp;
-    printf("enter the number of array : ");
-    scanf("%d",&n);
-    for(i=0;i<n;i++)
-    {
-        printf("a%d is ",i+1);
-        scanf("%d",&a[i]);
-    
-    }
-    for(i=0;i<n-1;i++)
-    {
-        for(j=0;j<n-i-1;j++)
-        {
-            if(a[j]>a[j+1])
-            {
-                temp=a[j];
-                a[j]=a[j+1];
-                a[j+1]=temp;
+    char str[200];
+    int i,lower=0,upper=0,digit=0,special=0;
 
-            }
-        }
-    }
-    printf("sorted array \n");
-    for(i=0;i<n;i++)
+    printf("enter a line :");
+    scanf("%[^\n]",str);
+    
+    for (i=0;str[i]!='\0';i++)
     {
-        printf("a%d is ",i+1);
-        printf("%d\n",a[i]);
-    }
+        if(islower(str[i]))
+          lower++;
+
+
+        else if(isupper(str[i]))
+          upper++;
+
+        else if(isdigit(str[i]))
+          digit++;
+
+        else if(isspace(str[i]))
+          special++;
+
+     }   
+
+     printf("lowercase =%d\n",lower);
+    printf("uppercase =%d\n",upper);
+    printf("digit =%d\n",digit);
+    printf("special =%d\n",special);
+
+        
 }

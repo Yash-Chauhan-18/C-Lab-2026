@@ -1,23 +1,26 @@
 #include<stdio.h>
+#include<string.h>
+
 int main()
 {
-    int i,j,sum,a[3][3];
-    for(i=0;i<3;i++)
+    char str[100],old,new;
+
+     printf("enter a line : ");
+    scanf(" %[^\n]",str);
+
+    printf("enter the old\n");
+    scanf(" %c",&old);
+
+    printf("enter the new \n");
+    scanf(" %c",&new);
+
+    for(int i=0;str[i]!='\0';i++)
     {
-        for(j=0;j<3;j++)
+        if(str[i]==old)
         {
-            printf("a[%d][%d] = ",i,j);
-            scanf("%d",&a[i][j]);
+            str[i]=new;
         }
     }
 
-    printf("transpose\n");
-    for(i=0;i<3;i++)
-    {
-        for(j=0;j<3;j++)
-        {
-             printf("a[%d][%d] = ",i,j);
-            printf("%d\n",a[j][i]);
-        }
-    }
+    printf("new string is %s",str);
 }

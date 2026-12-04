@@ -1,41 +1,40 @@
 #include<stdio.h>
+#include<string.h>
+
+void strrev(char *s){
+    int i=0, j=strlen(s)-1;
+    while(i<j){
+        char t=s[i];
+        s[i]=s[j];
+        s[j]=t;
+        i++; j--;
+    }
+}
+
 int main()
 {
-    int n[100],a;
-    printf("how much number you will print : \n");
-    scanf("%d",&a);
+    char str1[100],str2[100],str3[100];
+    printf("enter first string : ");
+    scanf(" %[^\n]",str1);
+    
+    printf("enter second string : ");
+    scanf(" %[^\n]",str2);
 
-    if(a<2)
-    {
-        printf("enter morw than 2 or 2 number ");
-    }
-    for(int i=1;i<=a;i++)
-    {
-        printf("enter %d number :",i);
-        scanf("%d",&n[i-1]);
-    }
-    int fmax,smax;
-    if(n[0]>n[1])
-    {
-        fmax=n[0];
-        smax=n[1];
-    }else{
-        fmax=n[1];
-        fmax=n[0];
-    }
+    printf("enter third string : ");
+    scanf(" %[^\n]",str3);
+    
+    printf("length=%d",strlen(str1));
 
-    for(int i=2;i<a;i++)
-    {
-        if(n[i]>fmax)
-        {
-            smax=fmax;
-            fmax=n[i];
-        }
-        else if(n[i]>smax)
-        {
-            smax=n[i];
-        }
-    }
-    printf("maxium number is %d",fmax);
-    printf("second max number is %d",smax);
+    strcpy(str3,str1);
+    printf("copied %s",str3);
+
+    strcat(str1,str2);
+    printf("concatinate %s",str1);
+
+    printf("compare %d ",strcmp(str2,str3));
+
+    strrev(str1);
+    printf("str1 is %s",str1);
+    
+    
 }

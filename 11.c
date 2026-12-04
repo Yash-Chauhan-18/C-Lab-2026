@@ -1,33 +1,38 @@
 #include<stdio.h>
+#include<string.h>
+
 int main()
 {
-    int i,j,sum,a[3][3],b[3][3],c[3][3];
-    printf("enter first matrix\n");
-    for(i=0;i<3;i++)
+char name[50][50],temp[20];
+int n,i,j;
+
+printf("enter numer of name :");
+scanf("%d",&n);
+
+printf("enter %d names : \n",n);
+
+for(i=0;i<n;i++)
+{
+    scanf("%s",name[i]);
+}
+
+for(i=0;i<n-1;i++)
+{
+    for(j=i+1;j<n;j++)
     {
-        for(j=0;j<3;j++)
+        if(strcmp(name[i],name[j])>0)
         {
-            printf("a[%d][%d] = ",i,j);
-            scanf("%d",&a[i][j]);
+            strcpy(temp,name[i]);
+            strcpy(name[i],name[j]);
+            strcpy(name[j],temp);
         }
     }
-    printf("enter second matrix\n");
-    for(i=0;i<3;i++)
-    {
-        for(j=0;j<3;j++)
-        {
-            printf("b[%d][%d] = ",i,j);
-            scanf("%d",&b[i][j]);
-        }
-    }
-    printf("enter substraction matrix\n");
-    for(i=0;i<3;i++)
-    {
-        for(j=0;j<3;j++)
-        {
-            c[i][j]=a[i][j]-b[i][j];
-             printf("c[%d][%d] = ",i,j);
-            printf("%d\n",c[i][j]);
-        }
-    }
+}
+printf("\nNames in aiphabetical order : \n");
+
+for(i=0;i<n;i++)
+{
+    printf("%s\n",name[i]);
+}
+return 0;
 }
