@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 #include<stdio.h>
 #include<ctype.h>
 
@@ -15,4 +16,23 @@ int main()
 
     }
     printf("uppercase string = %s ",str);
+=======
+#include<stdio.h>
+#include<ctype.h>
+
+int main()
+{
+    char str[100];
+    int i;
+
+    printf("enter string : ");
+    scanf("%s", str);
+
+    for(i=0;str[i]!='\0';i++)
+    {
+        str[i]=toupper(str[i]);
+
+    }
+    printf("uppercase string = %s ",str);
+>>>>>>> bc859ed (new updates)
 }

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 #include<stdio.h>
 int main()
 {
@@ -15,4 +16,23 @@ int main()
         }
         printf("\n");
     }
+=======
+#include<stdio.h>
+int main()
+{
+    int n,i,j,k,l;
+    printf("enter the line ");
+    scanf("%d",&n);
+
+    for(i=1;i<=n;i++)
+    {
+        char ch='A';
+        for(j=1;j<=i;j++)
+        {
+            printf("%c",ch);
+            ch+=1;
+        }
+        printf("\n");
+    }
+>>>>>>> 073f9a1 (new updates)
 }

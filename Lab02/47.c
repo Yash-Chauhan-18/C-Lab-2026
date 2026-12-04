@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 #include<stdio.h>
 int main()
 {
@@ -17,4 +18,25 @@ int main()
         }
         printf("\n");
     }
+=======
+#include<stdio.h>
+int main()
+{
+    int n,i,j,k;
+    printf("enter the line ");
+    scanf("%d",&n);
+
+    for(i=1;i<=n;i++)
+    {
+        for(j=n;j>i;j--)
+        {
+          printf("  ");
+        }
+        for(int k=1;k<=(2*i-1);k++)
+        {
+            printf("* ");
+        }
+        printf("\n");
+    }
+>>>>>>> 073f9a1 (new updates)
 }
